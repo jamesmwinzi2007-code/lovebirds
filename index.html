@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Luccian John ❤️ | A Surprise From James</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+    background:
+      linear-gradient(rgba(35,0,18,.75), rgba(30,0,15,.85)),
+      url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=2000&q=85')
+      center/cover fixed;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: appear .8s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content {
+    width: 100%;
+    max-width: 700px;
+    padding: 40px 25px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 45px rgba(0,0,0,.35);
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    color: #ffb6cc;
+    margin-bottom: 22px;
+}
+
+h2 {
+    color: #ffd0df;
+    margin-bottom: 20px;
+    font-size: 27px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+input {
+    width: 100%;
+    max-width: 350px;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    text-align: center;
+    margin: 12px 0;
+}
+
+button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#ff477e,#d4145a);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 10px;
+    transition: .3s;
+    box-shadow: 0 5px 20px rgba(255,30,100,.3);
+}
+
+button:hover {
+    transform: scale(1.06);
+    background: #ff174f;
+}
+
+.secondary {
+    background: rgba(255,255,255,.2);
+    border: 1px solid white;
+}
+
+#noBtn {
+    position: relative;
+}
+
+.error {
+    color: #ffd1dc;
+    min-height: 25px;
+}
+
+/* Calendar */
+
+.calendar {
+    background: rgba(255,255,255,.95);
+    color: #4a1830;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 430px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header h2 {
+    color: #c2185b;
+    margin: 0;
+}
+
+.days, .dates {
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    gap: 7px;
+}
+
+.days div {
+    font-weight: bold;
+    padding: 8px 0;
+    color: #a31650;
+}
+
+.date {
+    padding: 12px 0;
+    border-radius: 9px;
+    cursor: pointer;
+    background: #ffe5ed;
+    color: #75153c;
+    font-weight: bold;
+}
+
+.date:hover:not(.disabled) {
+    background: #ff9bb9;
+}
+
+.date.selected {
+    background: #d4145a;
+    color: white;
+}
+
+.date.disabled {
+    opacity: .3;
+    cursor: not-allowed;
+    background: #eee;
+}
+
+.date.empty {
+    background: transparent;
+    cursor: default;
+}
+
+.success {
+    color: #ffe1eb;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+#noBtn {
+    transition: left .2s, top .2s;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: -1;
+    opacity: .6;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:500px) {
+    .content { padding: 30px 16px; }
+    p { font-size: 16px; }
+    button { padding: 13px 22px; }
+    .date { padding: 10px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1: PRIVATE ENTRANCE -->
+
+<section class="screen active" id="screen1">
+    <div class="content">
+        <div class="heart">❤️</div>
+        <h1>A Special Surprise</h1>
+        <p>
+            Someone has prepared something beautiful for you.
+            But this little surprise is meant for one special person.
+        </p>
+
+        <h2>Enter Your Secret Love Code</h2>
+
+        <input type="password" id="password"
+               placeholder="Enter your secret code">
+
+        <br>
+
+        <button onclick="enterWebsite()">Unlock My Surprise ❤️</button>
+
+        <p class="error" id="loginError"></p>
+    </div>
+</section>
+
+
+<!-- SCREEN 2: ROMANTIC MESSAGE -->
+
+<section class="screen" id="screen2">
+    <div class="content">
+        <div class="heart">💗</div>
+
+        <h1>To My Beautiful Luccian ❤️</h1>
+
+        <p>
+            I don't know whether words will ever be enough to describe
+            how beautiful you are, but I want to try.
+        </p>
+
+        <p>
+            Your smile has a way of making ordinary moments feel
+            extraordinary. Your beauty goes beyond what the eyes can
+            see; it is in your personality, your presence, your kindness
+            and the little things that make you uniquely you.
+        </p>
+
+        <p>
+            Sometimes I sit and wonder how lucky I am to have crossed
+            paths with someone like you. Out of all the people in this
+            world, life somehow brought us together, and that is
+            something I will always appreciate.
+        </p>
+<p>
+    Luccian John, meeting you has been one of the sweetest
+    things that has happened to me. I am James Mwinzi,
+    and I want you to know that having you in my life
+    makes me feel incredibly lucky.
+</p>
+        <p>
+            You are a beautiful blessing, and I hope you never forget
+            how special you are to me.
+        </p>
+
+        <h2>I'm really lucky to have met you. ❤️</h2>
+
+        <button onclick="showScreen(3)">
+            There's Something I Want To Ask You 💕
+        </button>
+    </div>
+</section>
+
+
+<!-- SCREEN 3: THE DATE QUESTION -->
+
+<section class="screen" id="screen3">
+    <div class="content">
+        <div class="heart">🌹</div>
+
+      <h1>Luccian, One Little Question... ❤️</h1>
+
+        <p>
+            I have been thinking about something, and I would love
+            to make a beautiful memory with you.
+        </p>
+
+      <h2>
+    Luccian John, would you give James Mwinzi
+    the honour of taking you on a beautiful date? 🌹
+</h2>
+
+        <p>
+            Just you and me, beautiful moments, endless conversations
+            and memories worth keeping.
+        </p>
+
+        <button onclick="showScreen(4)">
+            YES! ❤️
+        </button>
+
+        <button class="secondary" id="noBtn"
+                onmouseover="moveNo()"
+                onclick="moveNo()">
+            NO 😢
+        </button>
+
+        <p id="noMessage"></p>
+    </div>
+</section>
+
+
+<!-- SCREEN 4: DECEMBER CALENDAR -->
+
+<section class="screen" id="screen4">
+    <div class="content">
+        <div class="heart">💞</div>
+
+        <h1>Our Special Date</h1>
+
+        <p>
+            Now that you have said YES, let's choose a day
+            to make this happen!
+        </p>
+
+        <div class="calendar">
+
+            <div class="calendar-header">
+                <h2>December 2026 ❤️</h2>
+            </div>
+
+            <div class="days">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div class="dates" id="calendarDates"></div>
+
+        </div>
+
+        <p id="selectedDate">
+            Please select your preferred date.
+        </p>
+
+        <button onclick="submitDate()">
+            Confirm Our Date 💖
+        </button>
+
+        <p class="error" id="dateError"></p>
+    </div>
+</section>
+
+
+<!-- SCREEN 5: CONFIRMATION -->
+
+<section class="screen" id="screen5">
+    <div class="content">
+        <div class="heart">💝</div>
+
+        <h1>It's A Date! ❤️</h1>
+
+        <h2>You've Made Me So Happy!</h2>
+
+        <p>
+            Your preferred date has been selected successfully.
+        </p>
+
+        <p id="finalDate" class="success"></p>
+
+       <h1>Looking Forward To Seeing You, Luccian! 🌹</h1>
+
+<p>With all my love,</p>
+
+<h2>James Mwinzi ❤️</h2>
+
+<p>
+    Forever grateful that our paths crossed.
+    This is just the beginning of beautiful memories.
+</p>
+
+        <h1>Looking Forward To Seeing You! 🌹</h1>
+
+        <p>With love, ❤️</p>
+        <h2>Someone Who Thinks You're Special</h2>
+    </div>
+</section>
+
+
+<script>
+
+// CHANGE THESE SETTINGS
+
+const LOVE_PASSWORD = "LOVE2026";
+
+// Only December 2026 is available.
+// Past dates are disabled.
+const TODAY = 8;
+
+
+// SCREEN NAVIGATION
+
+function showScreen(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number)
+        .classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+
+// PASSWORD ACCESS
+
+function enterWebsite() {
+    const password = document.getElementById("password").value;
+
+    if (password === LOVE_PASSWORD) {
+        showScreen(2);
+    } else {
+        document.getElementById("loginError").textContent =
+            "Oops! That is not the correct love code. Try again ❤️";
+    }
+}
+
+
+// ALLOW ENTER KEY FOR PASSWORD
+
+document.getElementById("password").addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+        enterWebsite();
+    }
+});
+
+
+// PLAYFUL NO BUTTON
+
+function moveNo() {
+    const button = document.getElementById("noBtn");
+    const message = document.getElementById("noMessage");
+
+    button.style.position = "fixed";
+
+    const maxX = window.innerWidth - button.offsetWidth - 20;
+    const maxY = window.innerHeight - button.offsetHeight - 20;
+
+    const x = Math.max(10, Math.random() * maxX);
+    const y = Math.max(10, Math.random() * maxY);
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+
+    message.textContent = "Hehe! Are you sure? Try YES instead! 😂❤️";
+}
+
+
+// BUILD DECEMBER CALENDAR
+
+let chosenDate = null;
+
+function createCalendar() {
+    const calendar = document.getElementById("calendarDates");
+
+    // December 2026 starts on Tuesday.
+    const firstDay = new Date(2026, 11, 1).getDay();
+
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        empty.className = "date empty";
+        calendar.appendChild(empty);
+    }
+
+    for (let day = 1; day <= 31; day++) {
+        const date = document.createElement("div");
+
+        date.textContent = day;
+        date.className = "date";
+
+        if (day < TODAY) {
+            date.classList.add("disabled");
+        } else {
+            date.onclick = function() {
+                selectDate(day, date);
+            };
+        }
+
+        calendar.appendChild(date);
+    }
+}
+
+
+function selectDate(day, element) {
+    chosenDate = day;
+
+    document.querySelectorAll(".date").forEach(date => {
+        date.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+    document.getElementById("selectedDate").textContent =
+        "Your chosen date: December " + day + ", 2026 ❤️";
+
+    document.getElementById("dateError").textContent = "";
+}
+
+
+// SUBMIT DATE
+
+function submitDate() {
+    if (chosenDate === null) {
+        document.getElementById("dateError").textContent =
+            "Please choose a date before confirming ❤️";
+        return;
+    }
+
+    // Save the selection on this device.
+    localStorage.setItem(
+        "romanticDate",
+        "December " + chosenDate + ", 2026"
+    );
+
+    document.getElementById("finalDate").textContent =
+        "Our proposed date: December " + chosenDate + ", 2026 ❤️";
+
+    showScreen(5);
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.textContent = ["❤️", "💕", "💗", "💖", "🌹"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 800);
+
+
+// START CALENDAR
+
+createCalendar();
+
+</script>
+
+</body>
+</html>
